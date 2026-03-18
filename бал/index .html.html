@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Покана за Бал | Ана-Мария</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://e-pokana.com/assets/adult-birthday/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --burgundy: #800020;
+            --black: #0a0a0a;
+            --silver: #C0C0C0;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body { background-color: var(--black); color: var(--silver); font-family: 'Montserrat', sans-serif; margin: 0; overflow-x: hidden; }
+
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+            background: #000; color: #fff; border: 2px solid var(--burgundy);
+            border-radius: 50%; width: 65px; height: 65px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+            box-shadow: 0 0 15px rgba(128, 0, 32, 0.6); transition: 0.3s;
+        }
+
+        .hero {
+            height: 100vh; position: relative; display: flex; 
+            justify-content: center; align-items: center; text-align: center;
+        }
+        #bg-video {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; filter: brightness(35%);
+        }
+
+        .section-title { font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 8vw, 4rem); color: var(--burgundy); margin-bottom: 30px; }
+
+        /* --- СТИЛОВЕ ЗА ИНТЕРАКТИВНИТЕ ФЛАШ КАРТИ --- */
+        .flip-card { background-color: transparent; width: 100%; height: 500px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 15px; border: 2px solid var(--burgundy); overflow: hidden; }
+        .flip-card-front img { width: 100%; height: 100%; object-fit: cover; }
+        .flip-card-back { background-color: #121212; color: white; transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 50px var(--burgundy); }
+        .card-label { font-family: 'Great Vibes', cursive; font-size: 4rem; color: var(--burgundy); }
+        /* ------------------------------------------ */
+
+        .info-box i { font-size: 3rem; color: var(--burgundy); margin-bottom: 15px; }
+        .faq-card { background: var(--glass); border: 1px solid var(--burgundy); padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: left; }
+        .map-container { margin-top: 30px; border: 3px solid var(--burgundy); border-radius: 20px; overflow: hidden; }
+
+        .countdown-container { display: flex; gap: 10px; justify-content: center; margin-top: 25px; }
+        .time-box { background: var(--glass); padding: 12px; border-radius: 12px; border: 1px solid rgba(128, 0, 32, 0.4); min-width: 75px; text-align: center; }
+        .time-box span { display: block; font-size: 1.6rem; font-weight: 700; color: #fff; }
+
+        .btn-platform { padding: 12px 25px; border-radius: 30px; text-decoration: none; color: white !important; font-weight: bold; display: flex; align-items: center; gap: 10px; transition: 0.3s; background: #333; }
+        .fb { background: #1877F2; } .ig { background: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%); } .vb { background: #7360f2; }
+    </style>
+</head>
+<body>
+
+    <button class="music-btn" onclick="toggleMusic()"><i id="music-icon" class="fas fa-headphones"></i></button>
+    <audio id="bg-audio" loop><source src="0-02-05-63f98bba83336cb57b7bbcc2743a009348fbd7c8e9af9adf28847b5eecd2ba0b_cdd4baf1118de703.mp4" type="audio/mp4"></audio>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="0-02-05-63f98bba83336cb57b7bbcc2743a009348fbd7c8e9af9adf28847b5eecd2ba0b_cdd4baf1118de703.mp4" type="video/mp4">
+        </video>
+        <div>
+            <h2 style="letter-spacing: 8px; text-transform: uppercase;">Покана за Бала на</h2>
+            <h1 style="font-family: 'Great Vibes', cursive; font-size: clamp(4rem, 10vw, 7rem); text-shadow: 0 0 20px var(--burgundy);">Ана-Мария</h1>
+            <div class="countdown-container">
+                <div class="time-box"><span id="days">00</span>дни</div>
+                <div class="time-box"><span id="hours">00</span>часа</div>
+                <div class="time-box"><span id="mins">00</span>мин</div>
+            </div>
+            <p style="font-size: 1.5rem; margin-top: 20px;">30 МАЙ 2026 | АСЕНОВГРАД</p>
+        </div>
+    </section>
+
+    <section class="py-5 container">
+        <div class="row g-4 justify-content-center mb-5">
+            <div class="col-md-5">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="viber_image_2026-03-18_16-57-34-694.jpg" alt="1 клас">
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="card-label">1-ви клас</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="image_86456b.jpg (2).jpg" alt="12 клас">
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="card-label">12-ти клас</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-10">
+                <h2 class="section-title">Скъпи приятели и семейство,</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    12 години минаха като един миг - с много смях, малко драми, безсънни нощи пред контролни и безброй спомени, които ще останат завинаги. Сега е време за най-бляскавата вечер - моят абитуриентски бал! <br><br>
+                    Каня ви да бъдете до мен, за да отпразнуваме края на ученическата глава и началото на всичко ново, което предстои. Ще бъде вечер с много емоции, музика, усмивки и красиви моменти. А вие сте важна част от нея. Нямам търпение да празнуваме заедно! <br><br>
+                    <strong>С обич, Ана-Мария!</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: #0f0f0f;">
+        <div class="container-fluid px-4 text-center">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md mb-4 info-box"><i class="fa fa-home"></i><h4>Фотосесия</h4><p>Започваме с наздравица и снимки.</p></div>
+                <div class="col-md mb-4 info-box"><i class="fa fa-gem"></i><h4>Дрескод</h4><p>Елегантно облекло и празнично настроение.</p></div>
+                <div class="col-md mb-4 info-box"><i class="fa fa-leaf"></i><h4>Цветя с кауза</h4><p>Вместо букет, средствата ще бъдат дарени.</p></div>
+                <div class="col-md mb-4 info-box"><i class="fa fa-utensils"></i><h4>Ресторант</h4><p>19:00 ч. в „Tasty“ – посрещане, вечеря и танци!</p></div>
+                <div class="col-md mb-4 info-box"><i class="fa fa-gift"></i><h4>Подарък</h4><p>Вашето присъствие е най-големият подарък!</p></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-5 container text-center">
+        <h2 class="section-title">Въпроси и отговори</h2>
+        <div class="row justify-content-center text-start">
+            <div class="col-md-8">
+                <div class="faq-card"><strong>Ще има ли фотограф?</strong><br>Да! Професионален фотограф ще улови всеки важен момент.</div>
+                <div class="faq-card"><strong>Има ли паркинг?</strong><br>Да! Ресторантът разполага с частен платен паркинг.</div>
+                <div class="faq-card"><strong>Мога ли да си тръгна по-рано?</strong><br>Разбира се! Важно е вашето присъствие, чувствайте се свободни.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 container text-center">
+        <h2 class="section-title">Локация</h2>
+        <p>Ресторант "Tasty", гр. Асеновград, пл. „Николай Хайтов“ 9</p>
+        <div class="map-container">
+            <iframe width="100%" height="450" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115.111!2d24.8757904!3d42.0070868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40a8393c5f35c881%3A0x2ca98f8785092502!2sTasty!5e0!3m2!1sbg!2sbg!4v1710777000000!5m2!1sbg!2sbg" allowfullscreen></iframe>
+        </div>
+        <div class="rsvp-section mt-5">
+            <h3 class="mb-4">Потвърдете вашето присъствие до 01.05.2026г.:</h3>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://m.me/anamariq.argirova" target="_blank" class="btn-platform fb"><i class="fab fa-facebook-messenger"></i> Messenger</a>
+                <a href="https://ig.me/m/a.argirovaa" target="_blank" class="btn-platform ig"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="viber://chat?number=359889719301" class="btn-platform vb"><i class="fab fa-viber"></i> Viber</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        var audio = document.getElementById("bg-audio");
+        var icon = document.getElementById("music-icon");
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); icon.className = "fas fa-pause"; }
+            else { audio.pause(); icon.className = "fas fa-headphones"; }
+        }
+        const target = new Date("May 30, 2026 19:00:00").getTime();
+        function update() {
+            const now = new Date().getTime();
+            const diff = target - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }
+        setInterval(update, 1000); update();
+    </script>
+</body>
+</html>
